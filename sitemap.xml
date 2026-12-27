@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://kyleusdev.github.io/rust-deck/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kyleusdev.github.io/rust-deck/og-preview.png</image:loc>
+      <image:title>DeckDaemon — Single-Binary Rust Stream Deck Alternative for Windows</image:title>
+      <image:caption>DeckDaemon self-hosted Windows macro deck PWA and 3-pane Host Studio compiled into a 3.67 MB Rust executable</image:caption>
+    </image:image>
+  </url>
+</urlset>

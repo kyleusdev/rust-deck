@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeckDaemon — Free Rust Stream Deck Alternative for Windows</title>
+    <meta
+      name="description"
+      content="One binary. Any screen. DeckDaemon is an ultra-lightweight, self-hosted Stream Deck alternative for Windows built in Rust: 3.67 MB single exe, touch PWA, and 3-pane Host Studio."
+    />
+    <meta
+      name="keywords"
+      content="DeckDaemon, rust-deck, Stream Deck alternative Windows, open source Stream Deck, Rust Stream Deck, tablet macro deck, Windows WASAPI mixer, Discord IPC macro pad, AI agent monitor, self-hosted macro deck, Host Studio"
+    />
+    <meta name="author" content="kyleusdev" />
+    <meta name="application-name" content="DeckDaemon" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="msvalidate.01" content="D42D51E1DC591D7468849BB6B471E4F1" />
+    <meta name="yandex-verification" content="33202211252f389b" />
+    <meta name="theme-color" content="#060608" />
+
+    <link rel="canonical" href="https://kyleusdev.github.io/rust-deck/" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DeckDaemon" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kyleusdev.github.io/rust-deck/" />
+    <meta property="og:title" content="DeckDaemon — One binary. Any screen." />
+    <meta
+      property="og:description"
+      content="Self-hosted 3.67 MB single-binary Stream Deck alternative for Windows written in Rust. Embedded touch PWA, 3-pane Host Studio, WASAPI per-app mixer, Discord IPC, telemetry, and AI agent monitors."
+    />
+    <meta property="og:image" content="https://kyleusdev.github.io/rust-deck/og-preview.png" />
+    <meta property="og:image:secure_url" content="https://kyleusdev.github.io/rust-deck/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="DeckDaemon tablet macro deck showcase running Desk profile with WASAPI volume mixer, Discord IPC, SMTC media, and hardware telemetry"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://kyleusdev.github.io/rust-deck/" />
+    <meta name="twitter:title" content="DeckDaemon — One binary. Any screen." />
+    <meta
+      name="twitter:description"
+      content="3.67 MB self-hosted Rust Stream Deck alternative for Windows with embedded touch PWA and 3-pane Host Studio."
+    />
+    <meta name="twitter:image" content="https://kyleusdev.github.io/rust-deck/og-preview.png" />
+    <meta
+      name="twitter:image:alt"
+      content="DeckDaemon hardware-grade tablet Stream Deck interface"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kyleusdev.github.io/rust-deck/#website",
+            "url": "https://kyleusdev.github.io/rust-deck/",
+            "name": "DeckDaemon",
+            "alternateName": "Rust Deck",
+            "description": "Official showcase website for DeckDaemon (rust-deck) — a single-binary self-hosted Stream Deck alternative for Windows built in Rust.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://github.com/kyleusdev#person",
+            "name": "kyleusdev",
+            "url": "https://github.com/kyleusdev"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kyleusdev.github.io/rust-deck/#app",
+            "name": "DeckDaemon",
+            "alternateName": "Rust Deck",
+            "softwareVersion": "3.0",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareRequirements": "Windows 10 or Windows 11 x64",
+            "fileSize": "3.67 MB",
+            "url": "https://kyleusdev.github.io/rust-deck/",
+            "downloadUrl": "https://github.com/kyleusdev/rust-deck/releases",
+            "codeRepository": "https://github.com/kyleusdev/rust-deck",
+            "isAccessibleForFree": true,
+            "screenshot": "https://kyleusdev.github.io/rust-deck/og-preview.png",
+            "image": "https://kyleusdev.github.io/rust-deck/icon-512.png",
+            "author": {
+              "@id": "https://github.com/kyleusdev#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "An ultra-lightweight, self-hosted, single-binary Stream Deck alternative for Windows built natively in Rust with an embedded 3-pane Host Studio and touch-optimized tablet/mobile PWA.",
+            "featureList": [
+              "Single 3.67 MB native Windows executable embedding Axum daemon, touch PWA, and 3-pane Host Studio via rust-embed",
+              "25.1 MB idle private RAM, 0.000% idle CPU with 0 clients, and 0.15 ms p50 WebSocket action latency",
+              "3-Pane Host Studio (/setup) with drag-and-drop grid canvas, nested folders, live inspector, and multi-action macro sequences",
+              "Active foreground window profile auto-switching (Win32 GetForegroundWindow) with 1-tap Pin lock",
+              "Reactive dynamic {variables} engine for live telemetry, audio, Discord, media, weather, and AI states",
+              "Native WASAPI master and per-app volume mixer (IAudioSessionManager2) plus 1-tap output device switching (IPolicyConfig)",
+              "AI Agent monitors (Antigravity, Claude Code, Gemini CLI, OpenCode), clipboard prompt injector, and workspace launcher",
+              "Discord local named-pipe IPC, Windows SMTC media controls, NVML/PDH GPU/CPU/RAM telemetry, LAN QR pairing, and optional 4-6 digit PIN"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-D_52yknW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNqTPRpt.css">
+  </head>
+  <body class="bg-[#060608] text-[#F5F5F7] antialiased selection:bg-white/20 selection:text-white">
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:840px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#f5f5f7;background:#060608;line-height:1.6;">
+        <h1>DeckDaemon — One binary. Any screen.</h1>
+        <p>
+          DeckDaemon (rust-deck) is an ultra-lightweight, self-hosted, single-binary Stream Deck alternative
+          for Windows written in Rust. Its entire React + TypeScript + Tailwind tablet PWA and 3-pane Host Studio
+          compile into one 3.67 MB native executable via rust-embed — zero Electron, zero WebView2, zero .NET.
+        </p>
+        <h2>Verified Capabilities</h2>
+        <ul>
+          <li>3.67 MB standalone deck-daemon.exe, 25.1 MB idle private RAM, 0.000% idle CPU, 0.15 ms p50 WS latency</li>
+          <li>3-Pane Host Studio (/setup) with drag-and-drop canvas, nested folders, and multi-action macro sequences</li>
+          <li>Native WASAPI master &amp; per-app volume mixer + 1-tap IPolicyConfig output switching</li>
+          <li>AI Agent monitors (Antigravity, Claude Code, Gemini CLI, OpenCode) &amp; clipboard prompt injector</li>
+          <li>Discord Local Named Pipe IPC, Windows SMTC media controls, NVML/PDH CPU/RAM/GPU telemetry</li>
+          <li>Win32 foreground window profile auto-switching, dynamic {variables}, LAN QR pairing, optional 4-6 digit PIN</li>
+        </ul>
+        <p><a href="https://github.com/kyleusdev/rust-deck" style="color:#fff;">View DeckDaemon on GitHub</a></p>
+      </main>
+    </noscript>
+  </body>
+</html>

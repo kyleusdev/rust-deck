@@ -1,0 +1,27 @@
+{
+  "name": "DeckDaemon — One binary. Any screen.",
+  "short_name": "DeckDaemon",
+  "description": "Ultra-lightweight, self-hosted, single-binary Stream Deck alternative for Windows built in Rust with embedded React PWA and 3-pane Host Studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
