@@ -2,9 +2,12 @@
 /target/
 backend/target/
 
-# Frontend dependencies & build output
+# Frontend & Website dependencies / build output
 frontend/node_modules/
 frontend/dist/
+website/node_modules/
+website/dist/
+website/.taste-skill/
 *.tsbuildinfo
 
 # Local config & secrets

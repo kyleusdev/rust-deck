@@ -1,0 +1,72 @@
+name: Bug Report
+description: Report a crash, integration failure, Host Studio bug, or PWA issue in DeckDaemon
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please fill out the details below so we can reproduce and fix it quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: DeckDaemon Version / Commit
+      placeholder: v3.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Tablet / Mobile PWA (/)
+        - 3-Pane Host Studio (/setup)
+        - WASAPI Audio / Per-App Mixer / Output Switcher
+        - Discord Local IPC
+        - AI Agent Monitors / Prompt Injector
+        - Telemetry (CPU / RAM / GPU / Game Perf)
+        - Windows SMTC Media
+        - Active Window Auto-Switch / Macros / Hotkeys
+        - LAN Pairing / PIN / Backup & Migration
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap / trigger ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs or Screenshots
+      description: Optional console output or details (ensure no OAuth secrets or PINs are included).
+      render: text
+    validations:
+      required: false

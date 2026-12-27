@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: DeckDaemon Website & Interactive Preview
+    url: https://kyleusdev.github.io/rust-deck/
+    about: Preview the live Tablet Deck, 3-Pane Host Studio, and architecture online
+  - name: Releases
+    url: https://github.com/kyleusdev/rust-deck/releases
+    about: Browse published Windows builds

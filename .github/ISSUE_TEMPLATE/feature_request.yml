@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a new tile widget, Windows integration, AI monitor, or Studio capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow or use case does this solve?
+      description: Describe the task you want to trigger or monitor from your deck.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should this tile, action, or Studio control behave?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Optional mockups, references, or links.
+    validations:
+      required: false
