@@ -4,9 +4,7 @@
 
 # DeckDaemon
 
-**One binary. Any screen.**
-
-*An ultra-lightweight, self-hosted, single-binary Stream Deck alternative for Windows — built natively in Rust with an embedded 3-pane Host Studio and touch-optimized tablet/mobile PWA.*
+Self-hosted Windows Stream Deck daemon in a single Rust binary, with an embedded 3-pane Host Studio (`/setup`) and touch PWA (`/`).
 
 <p>
   <a href="https://kyleusdev.github.io/rust-deck/">
@@ -40,146 +38,119 @@
 
 </div>
 
----
-
-## Why DeckDaemon
-
-Dedicated USB macro pads lock you into proprietary hardware and heavy Electron / .NET host software. **DeckDaemon** compiles its Rust Win32/Axum daemon, touch-optimized React + TypeScript PWA, and 3-pane Host Studio directly into a single **`3.67 MB`** Windows executable (`deck-daemon.exe`) via `rust-embed` — delivering `25.1 MB` idle private RAM, **`0.000%` idle CPU** with zero clients connected, and **`0.15 ms`** p50 WebSocket action latency over your local network.
+`deck-daemon.exe` (`3.67 MB`) packs an Axum + Tokio HTTP/WebSocket server, Win32/COM integrations, and the React + TypeScript PWA (`/`) and 3-pane Host Studio (`/setup`) via `rust-embed` (no Electron, WebView2, or .NET runtime). It listens on port `8787`, starts in the Windows system tray (`#![windows_subsystem = "windows"]`), and suspends polling workers on `tokio::sync::Notify` when no clients are connected.
 
 ## Features
 
-### 3-Pane Host Studio (`/setup`) & Touch PWA (`/`)
-- **Single Native `.exe` Binary:** Zero Electron, zero WebView2, zero .NET runtime. Runs silently in the Windows system tray and serves both `/` (tablet/phone deck) and `/setup` (desktop visual editor) on port `8787`.
-- **Visual Drag-and-Drop Editor:** Left **Profile & Nested Folder Tree**, center **Grid Canvas** (move, swap, resize tiles, click empty slots to add, double-click folders to drill in with breadcrumbs), and a live **Tile Inspector**.
-- **Profiles, Nested Folders & Active Window Auto-Switching:** Unlimited profiles (`Desk`, `Dev / AI`, `Gaming`, or custom) with `2×2`–`8×6` grids, arbitrarily nested folders (automatic `Back` tile in slot `0,0`), and a native Win32 foreground watcher (`GetForegroundWindow` + `QueryFullProcessImageNameW`) paired with a 1-tap **Pin / Lock** toggle.
-- **Reactive Dynamic `{variables}` Engine:** Interpolate live tokens (`{sys.cpu}`, `{sys.ram}`, `{sys.gpu}`, `{sys.gpu_temp}`, `{net.down}`, `{net.up}`, `{game.name}`, `{audio.device}`, `{audio.volume}`, `{discord.mute}`, `{media.title}`, `{weather.temp}`, `{ai.<id>.status}`, plus custom variables) into any tile label, sublabel, or conditional highlight rule.
+### Host Studio (`/setup`) and touch PWA (`/`)
+- Visual editor (`/setup`): 3-pane layout with a profile/folder tree, drag-and-drop canvas (move, swap, resize, breadcrumbs), and live tile inspector.
+- Profiles and window watcher: custom profiles (`2x2` to `8x6` grids), nested folders (auto `Back` tile at `0,0`), and foreground-window auto-switching (`GetForegroundWindow` / `QueryFullProcessImageNameW`) with Pin/Lock.
+- Dynamic `{variables}`: live tokens (`{sys.cpu}`, `{sys.ram}`, `{sys.gpu}`, `{sys.gpu_temp}`, `{net.down}`, `{net.up}`, `{game.name}`, `{audio.device}`, `{audio.volume}`, `{discord.mute}`, `{media.title}`, `{weather.temp}`, `{ai.<id>.status}`, custom vars) in labels, sublabels, and highlight rules.
+- Pairing and backups: LAN IP auto-detection with SVG QR code, iPadOS/Android Add to Home Screen with Wake Lock, and portable JSON backups (layouts, settings, custom icons) with v1 `layout.json` migration.
 
-### Native Windows Audio, Telemetry & Integrations
-- **WASAPI Master & Per-App Volume Mixer (`audio.rs`):** Event-driven Master volume/mute, per-app session faders (`IAudioSessionManager2`) targeting `Master`, `Specific App` (`Discord.exe`, `chrome.exe`, games), or dynamic `Focused App`, plus 1-tap **Audio Output Switching** (`IPolicyConfig`) across Headphones, Speakers, and Monitor Audio.
-- **Discord Local Named-Pipe IPC (`discord.rs`):** Direct connection to `\\?\pipe\discord-ipc-0..9` with OAuth2 token persistence, automatic refresh, real-time `VOICE_SETTINGS_UPDATE` sync, and customizable hotkey fallback (`F13` / `F14`).
-- **System & Game Performance Telemetry (`telemetry.rs`):** Live CPU %, RAM GB/%, Network Down/Up, GPU % / Temp / VRAM via dynamic `nvml.dll` (NVIDIA) and Windows PDH counters (AMD/Intel), plus fullscreen game detection and history sparklines.
-- **Windows SMTC Media (`media.rs`):** Live track metadata, hashed cover art (`/api/media/cover`), and Play/Pause/Next/Prev controls synced with Sona and any Windows media player.
+### Native Windows integrations
+- WASAPI audio (`audio.rs`): master volume/mute, per-app faders via `IAudioSessionManager2` (Master, specific `.exe`, or focused app), and output switching via `IPolicyConfig`.
+- Discord IPC (`discord.rs`): local named-pipe IPC (`\\?\pipe\discord-ipc-0..9`) with OAuth2 token refresh, `VOICE_SETTINGS_UPDATE` sync, and `F13`/`F14` hotkey fallback.
+- Telemetry (`telemetry.rs`): CPU, RAM, network, and GPU load/temp/VRAM via dynamic `nvml.dll` (NVIDIA) or PDH counters (AMD/Intel), plus fullscreen game detection and sparklines.
+- SMTC media (`media.rs`): track metadata, hashed cover art (`/api/media/cover`), and transport controls synced with [Sona](https://github.com/kyleusdev/sona) and other Windows players.
 
-### AI Agent Monitors, Macros & Developer Workflow
-- **AI Agent Monitors (`ai.rs`):** Monitor local coding agents (`Antigravity`, `Claude Code`, `Gemini CLI`, `OpenCode`), OpenAI/Anthropic rate limits, local CLI commands, or custom REST JSON endpoints.
-- **Clipboard Prompt Injector & Workspace Launcher:** Safely saves clipboard → writes prompt → sends `Ctrl+V` (+ optional `Enter`) → restores clipboard, alongside 1-tap launchers for Antigravity, VS Code, Cursor, Windows Terminal, and Explorer.
-- **Multi-Action Macro Sequences & Utilities:** Reorderable multi-step workflows with per-step `delayMs`, silent hidden PowerShell/CMD execution with live tablet toasts, `SendInput` hotkeys (`F1`–`F24`), native OS file/folder pickers (`rfd`), Open-Meteo weather (zero API key), and CORS-free HTTP/JSON pollers.
+### AI agents, macros, and workflow
+- AI monitors (`ai.rs`): `Claude Code`, `Gemini CLI`, `OpenCode`, `Antigravity`, OpenAI/Anthropic rate limits, local CLI commands, and custom REST JSON endpoints.
+- Prompt injector and launchers: saves clipboard, pastes via `Ctrl+V` (optional `Enter`), restores clipboard; launchers for Antigravity, VS Code, Cursor, Windows Terminal, and Explorer.
+- Macros and utilities: multi-action sequences with per-step `delayMs`, hidden PowerShell/CMD runner with toasts, `SendInput` hotkeys (`F1` to `F24`), `rfd` file/folder pickers, Open-Meteo weather (no API key), and HTTP/JSON pollers.
 
-### Security, LAN Pairing & Portable Backups
-- **Localhost vs. LAN Boundaries:** Host Studio (`/setup`) stays unlocked on `127.0.0.1` while remote LAN tablets authenticate via an optional **4–6 digit PIN**.
-- **Instant QR Pairing & Wake Lock:** Auto-detects LAN IP, renders an SVG QR code, and supports iPadOS Safari / Android Chrome standalone Add-to-Home-Screen mode with automatic Screen Wake Lock.
-- **Portable Backup Bundles:** Export/import complete layouts, settings, and custom SVG/PNG icons, with automatic zero-crash migration from DeckDaemon v1 `layout.json`.
-
----
-
-## Measured Performance Baseline
+## Performance
 
 Measured on Windows x64 release builds (see [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)):
 
-| Metric | Measured Value | Notes |
+| Metric | Measured | Notes |
 | :--- | :--- | :--- |
-| Standalone executable (`deck-daemon.exe`) | **`3.67 MB`** | Rust daemon + embedded React PWA & Host Studio |
-| Idle private RAM (`0` clients) | **`25.12 MB`** | `49.32 MB` working set (`20` threads) |
-| Idle CPU (`0` clients) | **`0.000%`** | Polling workers suspend on `Notify` |
-| Active RAM (`1` WS client) | **`26.03 MB`** | `+0.91 MB` per connected tablet |
-| WebSocket action latency (`p50`) | **`0.15 ms`** | `SET_PROFILE_PIN` / `SWITCH_PROFILE` on localhost/LAN |
+| Standalone binary (`deck-daemon.exe`) | `3.67 MB` | Rust daemon + embedded React PWA and Host Studio |
+| Idle private RAM (`0` clients) | `25.12 MB` | `49.32 MB` working set, 20 threads |
+| Idle CPU (`0` clients) | `0.000%` | Polling workers suspend on `Notify` |
+| Active RAM (`1` WS client) | `26.03 MB` | `+0.91 MB` over idle (`27.73 MB` at 5 clients) |
+| WebSocket action latency (`p50`) | `0.15 ms` | `SET_PROFILE_PIN` on `127.0.0.1:8787` (`0.19 ms` for `SWITCH_PROFILE`) |
 
----
+## Quick start
 
-## Quick Start & Pairing
+1. Build `target\release\deck-daemon.exe` (see [Build from source](#build-from-source)), or grab a release build from [GitHub Releases](https://github.com/kyleusdev/rust-deck/releases) once published, then launch it.
+2. Open `http://127.0.0.1:8787/setup` via the system tray icon ("Open Host Studio / Pairing QR").
+3. In "Devices & Pairing", scan the QR code from a tablet or phone on the same Wi-Fi network.
+4. Add to Home Screen in iPadOS Safari or Android Chrome for fullscreen landscape mode with Wake Lock.
 
-1. Launch **`deck-daemon.exe`** — it runs silently in the Windows system tray (no console window in release builds).
-2. Click the tray icon (or right-click → **Open Host Studio / Pairing QR**) to open `http://127.0.0.1:8787/setup`.
-3. Open **Devices & Pairing** and scan the QR code from your tablet or phone on the same Wi-Fi network.
-4. Add to Home Screen on iPadOS Safari or Android Chrome for standalone edge-to-edge landscape mode with Screen Wake Lock.
+Allow `deck-daemon.exe` on Private networks in Windows Defender Firewall so LAN devices can reach port `8787`.
 
-> **Firewall note:** Allow `deck-daemon.exe` on **Private networks** when Windows Defender Firewall prompts so tablets on your LAN can reach port `8787`.
+## Build from source
 
----
-
-## Build From Source
-
-**Prerequisites:** Windows 10 / 11 x64, **Node.js `18+`**, **Rust** (`x86_64-pc-windows-msvc`) + Visual Studio C++ Build Tools.
+Requires Windows 10/11 x64, Node.js 18+, Rust (`x86_64-pc-windows-msvc`), and Visual Studio C++ Build Tools.
 
 ```powershell
-# 1. Build the embedded PWA & Host Studio frontend
+# 1. Build frontend assets into frontend/dist (embedded via rust-embed)
 cd frontend
 npm install
 npm run build
+cd ..
 
-# 2. Compile the standalone single-binary release executable
-cd ..\backend
-cargo build --release
+# 2. Build the release binary from the workspace root
+cargo build --release -p deck-daemon
 ```
 
-Output binary:
+Because `Cargo.toml` at the repo root defines the workspace, the binary lands at `target\release\deck-daemon.exe` relative to the root.
 
-```text
-target\release\deck-daemon.exe
-```
+## Discord local RPC setup
 
----
+1. Create an application (e.g., `DeckDaemon`) in the [Discord Developer Portal](https://discord.com/developers/applications).
+2. Under OAuth2, copy the Client ID and Client Secret, add Redirect URI `http://127.0.0.1:8787/api/discord/callback`, and save.
+3. In `/setup` (Integrations, Discord Local RPC), paste both values, save, and click "Authorize in Discord".
+4. Approve the prompt in desktop Discord. Tokens are stored in `%APPDATA%\DeckDaemon\config.json`.
 
-## Discord Local RPC Setup (2 Minutes)
-
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** (`DeckDaemon`).
-2. Under **OAuth2**, copy your **Client ID** and **Client Secret**, add Redirect URI `http://127.0.0.1:8787/api/discord/callback`, and save.
-3. In Host Studio (`/setup` → **Integrations** → **Discord Local RPC**), paste both values → **Save All Integrations** → **Authorize in Discord**.
-4. Approve the prompt inside desktop Discord. Tokens persist locally in `%APPDATA%\DeckDaemon\config.json`.
-
----
-
-## Project Layout
+## Project layout
 
 ```text
 rust-deck/
-├── Cargo.toml                        # Rust workspace & release size optimizations
+├── Cargo.toml                        # Workspace config and release size profile
 ├── backend/
 │   ├── Cargo.toml
-│   ├── build.rs                      # Validates ../frontend/dist for rust-embed
+│   ├── build.rs                      # Checks ../frontend/dist for rust-embed
 │   └── src/
 │       ├── main.rs                   # Entrypoint, Tokio runtime, Win32 tray thread
-│       ├── config.rs                 # v3 Profiles/Folders, v1 migration, config.json, autostart
-│       ├── protocol.rs               # Strongly typed WebSocket JSON protocol
-│       ├── state.rs                  # Shared AppState, variables engine & broadcast channels
-│       ├── server.rs                 # Axum REST/WS APIs, multi-action runner, icons, backup, rust-embed
-│       ├── tray.rs                   # Windows system tray menu & Win32 message loop
+│       ├── config.rs                 # v3 profiles/folders, v1 migration, config.json, autostart
+│       ├── protocol.rs               # Typed WebSocket JSON protocol
+│       ├── state.rs                  # Shared AppState, variables engine, broadcast channels
+│       ├── server.rs                 # Axum REST/WS APIs, multi-action runner, icons, backups, rust-embed
+│       ├── tray.rs                   # Windows system tray menu and Win32 message loop
 │       └── integrations/
 │           ├── ai.rs                 # AI agent monitors, clipboard prompt injector, workspace launcher
-│           ├── audio.rs              # WASAPI master + per-app mixer + IPolicyConfig device switcher
-│           ├── discord.rs            # Named pipe IPC + OAuth2 + VOICE_SETTINGS_UPDATE
-│           ├── media.rs              # Windows SMTC watcher & cover art cache
-│           ├── system.rs             # SendInput hotkeys, launcher, silent PowerShell/CMD runner
-│           ├── telemetry.rs          # NVML + Windows PDH GPU/VRAM, CPU/RAM/Net, Game Perf
-│           ├── weather.rs            # Open-Meteo geocoding & forecast worker
-│           └── window.rs             # Active foreground window watcher & profile auto-switch
+│           ├── audio.rs              # WASAPI master/per-app mixer and IPolicyConfig device switcher
+│           ├── discord.rs            # Named-pipe IPC, OAuth2, VOICE_SETTINGS_UPDATE
+│           ├── media.rs              # Windows SMTC watcher and cover art cache
+│           ├── system.rs             # SendInput hotkeys, launcher, hidden PowerShell/CMD runner
+│           ├── telemetry.rs          # NVML + PDH GPU/VRAM, CPU/RAM/network, game telemetry
+│           ├── weather.rs            # Open-Meteo geocoding and forecast worker
+│           └── window.rs             # Active foreground window watcher and profile auto-switch
 ├── frontend/
 │   ├── public/                       # PWA manifest, service worker, icons
 │   └── src/
-│       ├── store/useDeckStore.ts     # Zustand + auto-reconnecting WebSocket state engine
+│       ├── store/useDeckStore.ts     # Zustand store and reconnecting WebSocket client
 │       ├── lib/                      # API client, variable interpolator, Wake Lock, icon registry
 │       ├── components/               # TopBar, DeckGrid, ToastOverlay, tiles/, studio/
-│       └── pages/                    # DeckPage (/) & 3-Pane SetupPage (/setup)
-└── docs/                             # Architecture, performance baseline & protocol specs
+│       └── pages/                    # DeckPage (/) and 3-pane SetupPage (/setup)
+└── docs/                             # Architecture, performance baseline, and protocol specs
 ```
-
----
 
 ## Documentation
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System architecture, module boundaries, and concurrency design
-- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — Measured startup, memory, CPU, and WebSocket latency benchmarks
-- [`docs/PROTOCOL.md`](docs/PROTOCOL.md) — HTTP REST endpoints and WebSocket message protocol specification
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): system architecture, module boundaries, and concurrency design
+- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md): startup, memory, CPU, and WebSocket latency benchmarks
+- [`docs/PROTOCOL.md`](docs/PROTOCOL.md): HTTP REST endpoints and WebSocket message protocol
 
----
+## Privacy and security
 
-## Privacy & Security
+- Runs locally with no telemetry or cloud relay. Config, layouts, custom icons, and optional Discord OAuth tokens stay in `%APPDATA%\DeckDaemon\`.
+- `/setup` and host-only actions (`pick-file`, `pick-folder`, host config) are restricted to `127.0.0.1`; LAN access uses optional PIN auth (4 to 6 digits).
+- Enable the PIN on shared Wi-Fi networks, since tiles can run shell commands and send hotkeys.
 
-- **100% self-hosted & local-first** — DeckDaemon never sends telemetry or relays traffic through cloud servers.
-- **Explicit network boundaries** — Host Studio administration (`pick-file`, `pick-folder`, configuration) stays restricted to loopback (`127.0.0.1`), while LAN clients authenticate via optional PIN.
-- **Local persistence** — Configurations, layouts, and optional OAuth tokens remain under `%APPDATA%\DeckDaemon\`.
-
-See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and [`CONTRIBUTING.md`](CONTRIBUTING.md) to get involved.
+See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and [`CONTRIBUTING.md`](CONTRIBUTING.md) to contribute.
 
 ## Disclaimer
 
